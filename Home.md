@@ -37,6 +37,8 @@ Authentication module for the T3 speech services.
     * [.login(username, password, responseHandlers)](#SmartCare+login)
     * [.refreshTouchmap(responseHandlers)](#SmartCare+refreshTouchmap)
     * [.search(query, responseHandlers)](#SmartCare+search)
+    * [.getAccount(responseHandlers)](#SmartCare+getAccount)
+    * [.getStatements(count, pdfs, responseHandlers)](#SmartCare+getStatements)
 
 <a name="new_SmartCare_new"></a>
 
@@ -121,6 +123,34 @@ Searches for actions related to a query by a user.
 | query | <code>string</code> | User's search query. |
 | responseHandlers | <code>Object</code> | An object that contains callbacks for search results. |
 | responseHandlers.onSuccess | [<code>onSuccess</code>](#onSuccess) | Function to call if the search is successful. |
+| responseHandlers.onError | [<code>onError</code>](#onError) | Function to call in case of error. |
+
+<a name="SmartCare+getAccount"></a>
+
+### smartCare.getAccount(responseHandlers)
+Retrieves an authenticated user's account information.
+
+**Kind**: instance method of [<code>SmartCare</code>](#SmartCare)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| responseHandlers | <code>Object</code> | An object that contains callbacks for account results. |
+| responseHandlers.onSuccess | [<code>onSuccess</code>](#onSuccess) | Function to call if the lookup is successful. |
+| responseHandlers.onError | [<code>onError</code>](#onError) | Function to call in case of error. |
+
+<a name="SmartCare+getStatements"></a>
+
+### smartCare.getStatements(count, pdfs, responseHandlers)
+Retrieves an authenticated user's statements.
+
+**Kind**: instance method of [<code>SmartCare</code>](#SmartCare)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| count | <code>number</code> | The number of statements to retrieve, starting with the latest.  Must be at least 1. |
+| pdfs | <code>boolean</code> | Whether to get the statements in PDF form or JSON. |
+| responseHandlers | <code>Object</code> | An object that contains callbacks for statement results. |
+| responseHandlers.onSuccess | [<code>onSuccess</code>](#onSuccess) | Function to call if the lookup is successful. |
 | responseHandlers.onError | [<code>onError</code>](#onError) | Function to call in case of error. |
 
 <a name="AuthToken"></a>
